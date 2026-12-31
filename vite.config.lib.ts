@@ -27,8 +27,8 @@ export default defineConfig({
         },
       },
     },
+    copyPublicDir: false,
     cssCodeSplit: false,
-    cssFileName: "style.css",
     sourcemap: true,
     // Don't empty the directory since tsc runs first
     emptyOutDir: false,

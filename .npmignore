@@ -36,12 +36,3 @@ vitest.config.ts
 
 # Documentation (keep README and LICENSE)
 CONTRIBUTING.md
-
-# Exclude images and assets from dist 
-dist/hero.png
-dist/logo.png
-dist/logo.svg
-dist/desktop.ini
-dist/*.png
-dist/*.svg
-dist/*.ini
