@@ -259,10 +259,12 @@ export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
-  ({ children, className = "", style, ...props }, ref) => {
+  ({ children, className = "", style, onKeyDown: userOnKeyDown, ...props }, ref) => {
     const { orientation, handleKeyDown, variant, colors } = useTabsContext();
 
     const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+      userOnKeyDown?.(e);
+      if (e.defaultPrevented) return;
       const triggers = Array.from(
         e.currentTarget.querySelectorAll<HTMLButtonElement>(
           'button[role="tab"]',
@@ -280,6 +282,7 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
     return (
       <div
         ref={ref}
+        {...props}
         role="tablist"
         aria-orientation={orientation}
         onKeyDown={onKeyDown}
@@ -303,7 +306,6 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
           boxSizing: "border-box",
           ...style,
         }}
-        {...props}
       >
         {children}
       </div>
@@ -322,7 +324,7 @@ export interface TabsTriggerProps
 }
 
 const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  ({ value, disabled = false, children, className = "", style, ...props }, ref) => {
+  ({ value, disabled = false, children, className = "", style, onClick, ...props }, ref) => {
     const {
       activeTab,
       setActiveTab,
@@ -373,6 +375,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
     return (
       <button
         ref={handleRef}
+        {...props}
         type="button"
         role="tab"
         id={triggerId}
@@ -381,7 +384,10 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
         tabIndex={isActive ? 0 : -1}
         disabled={disabled}
         data-tab-value={value}
-        onClick={() => !disabled && setActiveTab(value)}
+        onClick={(e) => {
+          onClick?.(e);
+          if (!disabled && !e.defaultPrevented) setActiveTab(value);
+        }}
         className={cn("sketch-tabs-trigger", className)}
         style={{
           position: "relative",
@@ -408,7 +414,6 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
           zIndex: isActive ? 3 : 1,
           ...style,
         }}
-        {...props}
       >
         {variant === "folder" && (
           <svg

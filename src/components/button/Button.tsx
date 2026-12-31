@@ -38,9 +38,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       className = "",
       disabled,
+      style,
       onMouseEnter,
       onMouseLeave,
       onFocus,
+      onBlur,
       ...props
     },
     ref,
@@ -65,8 +67,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       onFocus?.(e);
     };
 
-    const handleBlur = () => {
+    const handleBlur = (e: React.FocusEvent<HTMLButtonElement>) => {
       setIsFocused(false);
+      onBlur?.(e);
     };
 
     const sizeConfig = {
@@ -184,6 +187,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
+        {...props}
         className={cn("sketch-button", className)}
         style={{
           transform: disabled
@@ -197,13 +201,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               ? "drop-shadow(4px 5px 0px rgba(0,0,0,0.15)) drop-shadow(6px 8px 10px rgba(0,0,0,0.1)) saturate(1.1)"
               : "drop-shadow(2px 3px 0px rgba(0,0,0,0.12)) drop-shadow(4px 6px 8px rgba(0,0,0,0.08))",
           cursor: disabled ? "not-allowed" : "pointer",
+          ...style,
         }}
         disabled={disabled}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onFocus={handleFocus}
         onBlur={handleBlur}
-        {...props}
       >
         {/* Hidden sizer for content measurement */}
         {!iconOnly && (

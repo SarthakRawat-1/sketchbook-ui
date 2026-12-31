@@ -39,6 +39,8 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       checked: controlledChecked,
       defaultChecked = false,
       onChange,
+      onFocus,
+      onBlur,
       onMouseEnter,
       onMouseLeave,
       ...props
@@ -176,14 +178,20 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         {/* Hidden native checkbox for accessibility */}
         <input
           ref={ref}
+          {...props}
           type="checkbox"
           checked={isChecked}
           onChange={handleToggle}
           disabled={disabled}
           className="sr-only"
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          {...props}
+          onFocus={(e) => {
+            setIsFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setIsFocused(false);
+            onBlur?.(e);
+          }}
         />
 
         {/* Custom checkbox visual */}

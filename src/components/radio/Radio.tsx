@@ -132,6 +132,9 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
       typography,
       showBorder = true,
       disabled = false,
+      className,
+      onFocus,
+      onBlur,
       onMouseEnter,
       onMouseLeave,
       ...props
@@ -209,16 +212,22 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
         {/* Hidden native radio for accessibility */}
         <input
           ref={ref}
+          {...props}
           type="radio"
           name={name}
           value={value}
           checked={checked}
           onChange={onChange}
           disabled={disabled}
-          className="sr-only"
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          {...props}
+          className={cn("sr-only", className)}
+          onFocus={(e) => {
+            setIsFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setIsFocused(false);
+            onBlur?.(e);
+          }}
         />
 
         {/* Custom radio visual */}

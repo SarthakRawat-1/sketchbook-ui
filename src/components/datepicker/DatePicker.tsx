@@ -271,6 +271,7 @@ const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
         )}
 
         <div ref={containerRef} style={{ position: "relative" }}>
+          <div style={{ position: "relative", display: "inline-block" }}>
           <button
             ref={triggerBtnRef}
             type="button"
@@ -353,19 +354,9 @@ const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                 <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                   {selectedDate && !disabled && (
                     <span
-                      onClick={handleClear}
-                      role="button"
-                      aria-label="Clear date"
-                      style={{
-                        pointerEvents: "auto",
-                        cursor: "pointer",
-                        opacity: 0.5,
-                        fontSize: "1.1rem",
-                        padding: "0 4px",
-                      }}
-                    >
-                      ×
-                    </span>
+                      aria-hidden="true"
+                      style={{ width: "1.2rem", display: "inline-block" }}
+                    />
                   )}
                   <svg
                     width="22"
@@ -419,6 +410,31 @@ const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
               </div>
             </div>
           </button>
+
+          {selectedDate && !disabled && (
+            <button
+              type="button"
+              onClick={handleClear}
+              aria-label="Clear date"
+              style={{
+                position: "absolute",
+                right: "44px",
+                top: "50%",
+                transform: "translateY(-50%)",
+                background: "transparent",
+                border: "none",
+                cursor: "pointer",
+                opacity: 0.5,
+                fontSize: "1.1rem",
+                lineHeight: 1,
+                padding: "4px",
+                color: c.text,
+              }}
+            >
+              ×
+            </button>
+          )}
+          </div>
 
           {isOpen && !disabled && (
             <div

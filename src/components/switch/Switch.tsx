@@ -48,6 +48,8 @@ const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
       checked,
       defaultChecked,
       onChange,
+      onFocus,
+      onBlur,
       onMouseEnter,
       onMouseLeave,
       ...props
@@ -172,14 +174,20 @@ const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
         {/* Hidden native checkbox for accessibility */}
         <input
           ref={ref}
+          {...props}
           type="checkbox"
           checked={isChecked}
           onChange={handleToggle}
           disabled={disabled}
           className="sr-only"
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          {...props}
+          onFocus={(e) => {
+            setIsFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setIsFocused(false);
+            onBlur?.(e);
+          }}
         />
 
         {/* SVG-based Switch with authentic sketchy design - using exact Figma coordinates */}

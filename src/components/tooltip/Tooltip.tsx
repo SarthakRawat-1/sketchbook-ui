@@ -137,6 +137,10 @@ const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
       showBorder = true,
       children,
       className,
+      onMouseEnter,
+      onMouseLeave,
+      onFocus,
+      onBlur,
       ...props
     },
     ref,
@@ -222,12 +226,24 @@ const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
     return (
       <div
         ref={ref}
-        className={cn("sketch-tooltip", className)}
-        onMouseEnter={show}
-        onMouseLeave={hide}
-        onFocus={show}
-        onBlur={hide}
         {...props}
+        className={cn("sketch-tooltip", className)}
+        onMouseEnter={(e) => {
+          show();
+          onMouseEnter?.(e);
+        }}
+        onMouseLeave={(e) => {
+          hide();
+          onMouseLeave?.(e);
+        }}
+        onFocus={(e) => {
+          show();
+          onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          hide();
+          onBlur?.(e);
+        }}
       >
         {/* trigger */}
         {children}

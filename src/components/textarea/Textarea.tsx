@@ -76,6 +76,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       typography,
       className = "",
       disabled,
+      style,
       placeholder = "Write your thoughts here...",
       value,
       onChange,
@@ -318,6 +319,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           {/* ── Actual textarea ── */}
           <textarea
             ref={ref}
+            {...props}
             value={currentValue}
             onChange={(e) => {
               if (!isControlled) setInternalValue(e.target.value);
@@ -344,8 +346,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               width: `${w}px`,
               height: `${h}px`,
               cursor: disabled ? "not-allowed" : "text",
+              ...style,
             }}
-            {...props}
           />
         </div>
       </div>

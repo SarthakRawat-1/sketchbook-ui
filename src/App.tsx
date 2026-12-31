@@ -111,18 +111,15 @@ export default function App() {
           </Button>
           <Dropdown
             customTrigger={
-              <button
+              <span
                 style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
                   display: "flex",
                   alignItems: "center",
-                  padding: 0,
+                  cursor: "pointer",
                 }}
               >
                 <Avatar initials="S" size="sm" />
-              </button>
+              </span>
             }
             items={[
               {
