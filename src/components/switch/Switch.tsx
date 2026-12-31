@@ -179,7 +179,7 @@ const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
           checked={isChecked}
           onChange={handleToggle}
           disabled={disabled}
-          className="sr-only"
+          className="sketch-sr-only"
           onFocus={(e) => {
             setIsFocused(true);
             onFocus?.(e);
@@ -274,7 +274,7 @@ const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
 
             {/* ON state: Marker-like highlight fill with pencil shading */}
             {isChecked && (
-              <g style={{ animation: "fillIn 0.4s ease" }}>
+              <g style={{ animation: "sketch-fill-in 0.4s ease" }}>
                 <path
                   d={`M ${25 * sx} ${6 * sy} C ${19 * sx} ${6 * sy}, ${13 * sx} ${7 * sy}, ${9 * sx} ${10 * sy} C ${5 * sx} ${13 * sy}, ${5 * sx} ${16 * sy}, ${5 * sx} ${20 * sy} L ${5 * sx} ${26 * sy} C ${5 * sx} ${30 * sy}, ${5 * sx} ${33 * sy}, ${9 * sx} ${36 * sy} C ${13 * sx} ${39 * sy}, ${19 * sx} ${40 * sy}, ${25 * sx} ${40 * sy} L ${55 * sx} ${40 * sy} C ${61 * sx} ${40 * sy}, ${67 * sx} ${39 * sy}, ${71 * sx} ${36 * sy} C ${75 * sx} ${33 * sy}, ${75 * sx} ${30 * sy}, ${75 * sx} ${26 * sy} L ${75 * sx} ${20 * sy} C ${75 * sx} ${16 * sy}, ${75 * sx} ${13 * sy}, ${71 * sx} ${10 * sy} C ${67 * sx} ${7 * sy}, ${61 * sx} ${6 * sy}, ${55 * sx} ${6 * sy} L ${25 * sx} ${6 * sy} Z`}
                   fill={finalColors.trackChecked}

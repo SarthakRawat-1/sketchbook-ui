@@ -334,7 +334,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
               transform="translate(1, 1)"
               filter={`url(#${dispAvatarId})`}
               style={{
-                animation: "avatarGlow 0.6s ease-in-out infinite alternate",
+                animation: "sketch-avatar-glow 0.6s ease-in-out infinite alternate",
               }}
             />
           )}

@@ -219,7 +219,7 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
           checked={checked}
           onChange={onChange}
           disabled={disabled}
-          className={cn("sr-only", className)}
+          className={cn("sketch-sr-only", className)}
           onFocus={(e) => {
             setIsFocused(true);
             onFocus?.(e);
@@ -330,7 +330,7 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
             {checked && (
               <g
                 style={{
-                  animation: "radioDotAppear 0.4s ease",
+                  animation: "sketch-radio-dot-appear 0.4s ease",
                   transformOrigin: "center",
                 }}
               >

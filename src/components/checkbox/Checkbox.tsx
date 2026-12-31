@@ -183,7 +183,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           checked={isChecked}
           onChange={handleToggle}
           disabled={disabled}
-          className="sr-only"
+          className="sketch-sr-only"
           onFocus={(e) => {
             setIsFocused(true);
             onFocus?.(e);
@@ -275,7 +275,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
 
             {/* Checked state: Hand-drawn checkmark */}
             {isChecked && (
-              <g style={{ animation: "checkDraw 0.4s ease" }}>
+              <g style={{ animation: "sketch-check-draw 0.4s ease" }}>
                 <path
                   d={`M ${w * 0.25} ${h * 0.475} 
                      L ${w * 0.275} ${h * 0.5}

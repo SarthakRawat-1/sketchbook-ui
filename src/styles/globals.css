@@ -152,7 +152,7 @@
 }
 
 /* Screen reader only class for accessibility */
-.sr-only {
+.sketch-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -160,6 +160,7 @@
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -240,7 +241,7 @@
   position: absolute;
   z-index: 50;
   margin-top: 4px;
-  animation: dropdownAppear 0.3s ease;
+  animation: sketch-dropdown-appear 0.3s ease;
 }
 
 .sketch-select-option {
@@ -266,7 +267,7 @@
 }
 
 /* Dropdown animation */
-@keyframes dropdownAppear {
+@keyframes sketch-dropdown-appear {
   from {
     opacity: 0;
     transform: rotate(-0.2deg) translateY(-8px);
@@ -389,7 +390,7 @@
   transition:
     transform 0.3s ease,
     filter 0.3s ease;
-  animation: toastSlideIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  animation: sketch-toast-slide-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -398,7 +399,7 @@
 }
 
 .sketch-toast-dismissing {
-  animation: toastSlideOut 0.4s ease forwards;
+  animation: sketch-toast-slide-out 0.4s ease forwards;
   pointer-events: none;
 }
 
@@ -497,7 +498,7 @@
 }
 
 /* Toast animations */
-@keyframes toastSlideIn {
+@keyframes sketch-toast-slide-in {
   from {
     opacity: 0;
     transform: rotate(-0.8deg) translateX(100%) scale(0.8);
@@ -508,7 +509,7 @@
   }
 }
 
-@keyframes toastSlideOut {
+@keyframes sketch-toast-slide-out {
   from {
     opacity: 1;
     transform: rotate(-0.8deg) translateX(0) scale(1);
@@ -520,7 +521,7 @@
 }
 
 /* Toast bounce animation for emphasis */
-@keyframes toastBounce {
+@keyframes sketch-toast-bounce {
   0%,
   20%,
   50%,
@@ -570,7 +571,7 @@
   left: 50%;
   z-index: 50;
   margin-top: 8px;
-  animation: dropdownMenuAppear 0.3s ease;
+  animation: sketch-dropdown-menu-appear 0.3s ease;
 }
 
 .sketch-dropdown-item {
@@ -609,7 +610,7 @@
 }
 
 /* Dropdown menu animation */
-@keyframes dropdownMenuAppear {
+@keyframes sketch-dropdown-menu-appear {
   from {
     opacity: 0;
     transform: translateX(-50%) rotate(0.5deg) translateY(-10px) scale(0.95);
@@ -649,7 +650,7 @@
 }
 
 /* Avatar glow animation */
-@keyframes avatarGlow {
+@keyframes sketch-avatar-glow {
   from {
     opacity: 0;
   }
@@ -659,7 +660,7 @@
 }
 
 /* Avatar pulse animation for loading states */
-@keyframes avatarPulse {
+@keyframes sketch-avatar-pulse {
   0%,
   100% {
     opacity: 0.8;
@@ -670,7 +671,7 @@
 }
 
 /* Checkbox checkmark draw animation */
-@keyframes checkDraw {
+@keyframes sketch-check-draw {
   from {
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
@@ -684,7 +685,7 @@
 }
 
 /* Radio dot appear animation */
-@keyframes radioDotAppear {
+@keyframes sketch-radio-dot-appear {
   from {
     opacity: 0;
     transform: scale(0.5);
@@ -696,7 +697,7 @@
 }
 
 /* Switch fill-in animation */
-@keyframes fillIn {
+@keyframes sketch-fill-in {
   from {
     opacity: 0;
     transform: scale(0.95);
