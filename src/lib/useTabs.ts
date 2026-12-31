@@ -57,7 +57,10 @@ export function useTabs({
           break;
         case prevKey:
           e.preventDefault();
-          targetIndex = (currentIndex - 1 + enabledTabs.length) % enabledTabs.length;
+          targetIndex =
+            currentIndex === -1
+              ? enabledTabs.length - 1
+              : (currentIndex - 1 + enabledTabs.length) % enabledTabs.length;
           break;
         case "Home":
           e.preventDefault();

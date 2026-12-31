@@ -4,7 +4,7 @@ import {
   SketchPaper,
   SK,
   SK_DISABLED,
-  DISP_BADGE_ID,
+  useSketchIds,
   useSketchSize,
 } from "../../lib";
 
@@ -98,6 +98,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     };
     const baseW = width || defaultSizes[size].width;
     const baseH = height || defaultSizes[size].height;
+    const { dispBadgeId } = useSketchIds();
     const hPad = 36; // horizontal padding inside the hexagon for content
     const { ref: sizerRef, w: contentW } = useSketchSize<HTMLSpanElement>();
     const finalWidth = Math.max(baseW, contentW + hPad);
@@ -206,7 +207,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
             strokeLinejoin="round"
             opacity={disabled ? "0.4" : "0.85"}
             strokeDasharray="1,0.5"
-            filter={`url(#${DISP_BADGE_ID})`}
+            filter={`url(#${dispBadgeId})`}
           />
 
           {/* Secondary sketchy border - offset thinner stroke */}

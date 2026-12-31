@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { createContext, useContext, useId, useMemo, useRef, useState, useEffect } from "react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 
 export const NOISE_ID = "sk-n";
@@ -9,10 +9,56 @@ export const DISP_DIVIDER_ID = "sk-dd";
 export const DISP_SLIDER_ID = "sk-ds";
 export const DISP_PROGRESS_ID = "sk-dp";
 
+export interface SketchIds {
+  noiseId: string;
+  noiseFineId: string;
+  dispAvatarId: string;
+  dispBadgeId: string;
+  dispDividerId: string;
+  dispSliderId: string;
+  dispProgressId: string;
+  noiseUrl: (fine?: boolean) => string;
+}
+
+const DEFAULT_SKETCH_IDS: SketchIds = {
+  noiseId: NOISE_ID,
+  noiseFineId: NOISE_FINE_ID,
+  dispAvatarId: DISP_AVATAR_ID,
+  dispBadgeId: DISP_BADGE_ID,
+  dispDividerId: DISP_DIVIDER_ID,
+  dispSliderId: DISP_SLIDER_ID,
+  dispProgressId: DISP_PROGRESS_ID,
+  noiseUrl: (fine = false) => `url(#${fine ? NOISE_FINE_ID : NOISE_ID}-np)`,
+};
+
+const SketchIdsContext = createContext<SketchIds>(DEFAULT_SKETCH_IDS);
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useSketchIds(): SketchIds {
+  return useContext(SketchIdsContext);
+}
+
 /** Place once at app root. Provides shared SVG noise filters and patterns. */
 export function SketchProvider({ children }: { children: ReactNode }) {
+  const uid = useId().replace(/:/g, "");
+
+  const ids = useMemo<SketchIds>(() => {
+    const noiseId = `sk-n-${uid}`;
+    const noiseFineId = `sk-nf-${uid}`;
+    return {
+      noiseId,
+      noiseFineId,
+      dispAvatarId: `sk-da-${uid}`,
+      dispBadgeId: `sk-db-${uid}`,
+      dispDividerId: `sk-dd-${uid}`,
+      dispSliderId: `sk-ds-${uid}`,
+      dispProgressId: `sk-dp-${uid}`,
+      noiseUrl: (fine = false) => `url(#${fine ? noiseFineId : noiseId}-np)`,
+    };
+  }, [uid]);
+
   return (
-    <>
+    <SketchIdsContext.Provider value={ids}>
       <svg
         width="0"
         height="0"
@@ -20,7 +66,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
         aria-hidden="true"
       >
         <defs>
-          <filter id={`${NOISE_ID}-n`}>
+          <filter id={`${ids.noiseId}-n`}>
             <feTurbulence
               type="fractalNoise"
               baseFrequency={0.9}
@@ -30,7 +76,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             <feColorMatrix type="saturate" values="0" />
           </filter>
           <pattern
-            id={`${NOISE_ID}-np`}
+            id={`${ids.noiseId}-np`}
             x="0"
             y="0"
             width="100"
@@ -40,12 +86,12 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             <rect
               width="100"
               height="100"
-              filter={`url(#${NOISE_ID}-n)`}
+              filter={`url(#${ids.noiseId}-n)`}
               opacity="0.4"
             />
           </pattern>
 
-          <filter id={`${NOISE_FINE_ID}-n`}>
+          <filter id={`${ids.noiseFineId}-n`}>
             <feTurbulence
               type="fractalNoise"
               baseFrequency={0.85}
@@ -55,7 +101,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             <feColorMatrix type="saturate" values="0" />
           </filter>
           <pattern
-            id={`${NOISE_FINE_ID}-np`}
+            id={`${ids.noiseFineId}-np`}
             x="0"
             y="0"
             width="100"
@@ -65,12 +111,12 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             <rect
               width="100"
               height="100"
-              filter={`url(#${NOISE_FINE_ID}-n)`}
+              filter={`url(#${ids.noiseFineId}-n)`}
               opacity="0.4"
             />
           </pattern>
 
-          <filter id={DISP_AVATAR_ID}>
+          <filter id={ids.dispAvatarId}>
             <feTurbulence
               baseFrequency={0.03}
               numOctaves={3}
@@ -86,7 +132,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             />
           </filter>
 
-          <filter id={DISP_BADGE_ID}>
+          <filter id={ids.dispBadgeId}>
             <feTurbulence
               baseFrequency={0.03}
               numOctaves={2}
@@ -100,7 +146,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             />
           </filter>
 
-          <filter id={DISP_DIVIDER_ID}>
+          <filter id={ids.dispDividerId}>
             <feTurbulence
               type="fractalNoise"
               baseFrequency={0.08}
@@ -110,7 +156,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             <feDisplacementMap in="SourceGraphic" in2="noise" scale={2} />
           </filter>
 
-          <filter id={DISP_SLIDER_ID}>
+          <filter id={ids.dispSliderId}>
             <feTurbulence
               type="fractalNoise"
               baseFrequency={0.8}
@@ -120,7 +166,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
             <feDisplacementMap in="SourceGraphic" in2="noise" scale={2} />
           </filter>
 
-          <filter id={DISP_PROGRESS_ID}>
+          <filter id={ids.dispProgressId}>
             <feTurbulence
               type="fractalNoise"
               baseFrequency={0.05}
@@ -132,7 +178,7 @@ export function SketchProvider({ children }: { children: ReactNode }) {
         </defs>
       </svg>
       {children}
-    </>
+    </SketchIdsContext.Provider>
   );
 }
 
@@ -192,6 +238,8 @@ export function SketchPaper({
   noiseOpacity?: number;
   fine?: boolean;
 }) {
+  const { noiseUrl: getNoiseUrl } = useSketchIds();
+
   return (
     <>
       <path d={d} fill={bg} stroke="none" />
@@ -201,7 +249,7 @@ export function SketchPaper({
         y="0"
         width={w}
         height={h}
-        fill={noiseUrl(fine)}
+        fill={getNoiseUrl(fine)}
         opacity={noiseOpacity}
       />
     </>

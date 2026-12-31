@@ -9,6 +9,7 @@ export {
   SketchPaper,
   SketchBorder,
   noiseUrl,
+  useSketchIds,
   useSketchSize,
   NOISE_ID,
   NOISE_FINE_ID,

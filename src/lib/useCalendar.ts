@@ -17,6 +17,10 @@ export interface UseCalendarOptions {
   fixedWeeks?: boolean;
 }
 
+function startOfDay(d: Date): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
 export function isSameDay(d1?: Date | null, d2?: Date | null): boolean {
   if (!d1 || !d2) return false;
   return (
@@ -42,11 +46,20 @@ export function useCalendar({
     () => selectedDate || new Date(),
   );
 
+  const minDay = minDate ? startOfDay(minDate) : undefined;
+  const maxDay = maxDate ? startOfDay(maxDate) : undefined;
+  const minTime = minDay?.getTime();
+  const maxTime = maxDay?.getTime();
+
+  const selectedDateKey = selectedDate
+    ? `${selectedDate.getFullYear()}-${selectedDate.getMonth()}-${selectedDate.getDate()}`
+    : "";
+
   useEffect(() => {
-    if (selectedDate) {
-      setViewDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1));
-    }
-  }, [selectedDate]);
+    if (!selectedDateKey) return;
+    const [y, m] = selectedDateKey.split("-").map(Number);
+    setViewDate(new Date(y, m, 1));
+  }, [selectedDateKey]);
 
   const selectDate = useCallback(
     (date: Date) => {
@@ -66,10 +79,15 @@ export function useCalendar({
   }, [isControlled, onChange]);
 
   const goToToday = useCallback(() => {
-    const today = new Date();
+    const today = startOfDay(new Date());
+    const t = today.getTime();
+    if ((minTime !== undefined && t < minTime) || (maxTime !== undefined && t > maxTime)) {
+      setViewDate(new Date(today.getFullYear(), today.getMonth(), 1));
+      return;
+    }
     selectDate(today);
     setViewDate(new Date(today.getFullYear(), today.getMonth(), 1));
-  }, [selectDate]);
+  }, [selectDate, minTime, maxTime]);
 
   const prevMonth = useCallback(() => {
     setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1));
@@ -87,6 +105,11 @@ export function useCalendar({
     const daysInPrevMonth = new Date(year, month, 0).getDate();
     const today = new Date();
 
+    const isOutOfRange = (d: Date) => {
+      const t = d.getTime();
+      return (minTime !== undefined && t < minTime) || (maxTime !== undefined && t > maxTime);
+    };
+
     const cells: CalendarCell[] = [];
 
     // Previous month padding
@@ -97,7 +120,7 @@ export function useCalendar({
         isCurrentMonth: false,
         isToday: isSameDay(d, today),
         isSelected: isSameDay(d, selectedDate),
-        isDisabled: Boolean((minDate && d < minDate) || (maxDate && d > maxDate)),
+        isDisabled: isOutOfRange(d),
       });
     }
 
@@ -109,7 +132,7 @@ export function useCalendar({
         isCurrentMonth: true,
         isToday: isSameDay(d, today),
         isSelected: isSameDay(d, selectedDate),
-        isDisabled: Boolean((minDate && d < minDate) || (maxDate && d > maxDate)),
+        isDisabled: isOutOfRange(d),
       });
     }
 
@@ -122,7 +145,7 @@ export function useCalendar({
         isCurrentMonth: false,
         isToday: isSameDay(d, today),
         isSelected: isSameDay(d, selectedDate),
-        isDisabled: Boolean((minDate && d < minDate) || (maxDate && d > maxDate)),
+        isDisabled: isOutOfRange(d),
       });
     }
 
@@ -135,7 +158,7 @@ export function useCalendar({
           isCurrentMonth: false,
           isToday: isSameDay(d, today),
           isSelected: isSameDay(d, selectedDate),
-          isDisabled: Boolean((minDate && d < minDate) || (maxDate && d > maxDate)),
+          isDisabled: isOutOfRange(d),
         });
       }
     }
@@ -144,7 +167,7 @@ export function useCalendar({
       calendarCells: cells,
       numRows: Math.ceil(cells.length / 7),
     };
-  }, [viewDate, selectedDate, minDate, maxDate, fixedWeeks]);
+  }, [viewDate, selectedDate, minTime, maxTime, fixedWeeks]);
 
   return {
     selectedDate,

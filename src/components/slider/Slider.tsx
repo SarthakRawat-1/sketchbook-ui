@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { cn, SK, SK_DISABLED, DISP_SLIDER_ID, SketchBorder } from "../../lib";
+import { cn, SK, SK_DISABLED, useSketchIds, SketchBorder } from "../../lib";
 
 export interface SliderProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -88,11 +88,13 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
     const [isHovered, setIsHovered] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
+    const { dispSliderId } = useSketchIds();
     const currentValue = isControlled ? controlledValue : internalValue;
-    const percentage = Math.min(
-      100,
-      Math.max(0, ((currentValue - min) / (max - min)) * 100),
-    );
+    const range = max - min;
+    const percentage =
+      range > 0
+        ? Math.min(100, Math.max(0, ((currentValue - min) / range) * 100))
+        : 0;
 
     const sc = SIZE_CONFIG[size];
 
@@ -122,10 +124,15 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
       (e: MouseEvent | TouchEvent | React.MouseEvent | React.TouchEvent) => {
         if (disabled || !containerRef.current) return;
         const rect = containerRef.current.getBoundingClientRect();
-        const clientX =
-          "touches" in e
-            ? (e as TouchEvent).touches[0].clientX
-            : (e as MouseEvent).clientX;
+        if (rect.width <= 0) return;
+        let clientX: number;
+        if ("touches" in e) {
+          const touch = (e as TouchEvent).touches[0];
+          if (!touch) return;
+          clientX = touch.clientX;
+        } else {
+          clientX = (e as MouseEvent).clientX;
+        }
 
         let rawPercent = (clientX - rect.left) / rect.width;
         rawPercent = Math.max(0, Math.min(1, rawPercent));
@@ -275,7 +282,7 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
               strokeWidth={sc.trackW * 1.6}
               strokeLinecap="round"
               opacity={0.1}
-              filter={`url(#${DISP_SLIDER_ID})`}
+              filter={`url(#${dispSliderId})`}
             />
 
             {/* ── Thumb group ── */}
@@ -299,7 +306,7 @@ const Slider = React.forwardRef<HTMLDivElement, SliderProps>(
                   r={tr}
                   fill="#000"
                   opacity={0.1}
-                  filter={`url(#${DISP_SLIDER_ID})`}
+                  filter={`url(#${dispSliderId})`}
                 />
 
                 {/* Paper background */}

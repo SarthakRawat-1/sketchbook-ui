@@ -53,12 +53,13 @@ export function useVirtualizer({
     };
   }, [count, itemHeight, containerRef, overscan]);
 
-  const totalHeight = count * itemHeight;
+  const safeItemHeight = itemHeight > 0 ? itemHeight : 1;
+  const totalHeight = count * safeItemHeight;
 
-  const startIndex = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
+  const startIndex = Math.max(0, Math.floor(scrollTop / safeItemHeight) - overscan);
   const endIndex = Math.min(
     count - 1,
-    Math.ceil((scrollTop + containerHeight) / itemHeight) + overscan,
+    Math.ceil((scrollTop + containerHeight) / safeItemHeight) + overscan,
   );
 
   const virtualItems: VirtualItem[] = [];
@@ -66,7 +67,7 @@ export function useVirtualizer({
     if (i < count) {
       virtualItems.push({
         index: i,
-        offsetTop: i * itemHeight,
+        offsetTop: i * safeItemHeight,
       });
     }
   }
@@ -74,8 +75,8 @@ export function useVirtualizer({
   const scrollToIndex = (index: number) => {
     const container = containerRef.current;
     if (!container) return;
-    const targetTop = index * itemHeight;
-    const targetBottom = targetTop + itemHeight;
+    const targetTop = index * safeItemHeight;
+    const targetBottom = targetTop + safeItemHeight;
     if (targetTop < container.scrollTop) {
       container.scrollTop = targetTop;
     } else if (targetBottom > container.scrollTop + container.clientHeight) {

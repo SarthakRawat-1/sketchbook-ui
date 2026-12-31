@@ -206,10 +206,21 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
   ) => {
     const [isHovered, setIsHovered] = useState(false);
     const [isDismissing, setIsDismissing] = useState(false);
+    const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+      return () => {
+        if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+      };
+    }, []);
 
     const handleDismiss = () => {
+      if (isDismissing) return;
       setIsDismissing(true);
-      setTimeout(() => onDismiss(toast.id), 400);
+      dismissTimerRef.current = setTimeout(() => {
+        dismissTimerRef.current = null;
+        onDismiss(toast.id);
+      }, 400);
     };
 
     // Size configurations
@@ -545,27 +556,27 @@ ToastContainer.displayName = "ToastContainer";
 // eslint-disable-next-line react-refresh/only-export-components
 export function useToast() {
   const [toasts, setToasts] = useState<ToastOptions[]>(globalToasts);
-  const dismissingRef = useRef<Set<string>>(new Set());
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   // Subscribe to global store changes
   useEffect(() => {
     const listener = (newToasts: ToastOptions[]) => setToasts(newToasts);
     listeners.add(listener);
+    const timers = timersRef.current;
     return () => {
       listeners.delete(listener);
+      timers.forEach((timer) => clearTimeout(timer));
+      timers.clear();
     };
   }, []);
 
   const dismissToast = useCallback((id: string) => {
-    // Prevent double-dismiss
-    if (dismissingRef.current.has(id)) return;
-    dismissingRef.current.add(id);
-
-    // Wait for exit animation to finish, then remove from global state
-    setTimeout(() => {
-      removeToast(id);
-      dismissingRef.current.delete(id);
-    }, 400);
+    const timer = timersRef.current.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      timersRef.current.delete(id);
+    }
+    removeToast(id);
   }, []);
 
   const showToast = useCallback(
@@ -582,19 +593,23 @@ export function useToast() {
 
       addToast(newToast);
 
-      // Auto dismiss after specified duration
-      setTimeout(() => {
-        dismissToast(id);
-      }, duration);
+      if (duration > 0) {
+        const timer = setTimeout(() => {
+          timersRef.current.delete(id);
+          removeToast(id);
+        }, duration);
+        timersRef.current.set(id, timer);
+      }
 
       return id;
     },
-    [dismissToast],
+    [],
   );
 
   const clearAllToasts = useCallback(() => {
+    timersRef.current.forEach((timer) => clearTimeout(timer));
+    timersRef.current.clear();
     clearToasts();
-    dismissingRef.current.clear();
   }, []);
 
   return { toasts, showToast, dismissToast, clearAllToasts };

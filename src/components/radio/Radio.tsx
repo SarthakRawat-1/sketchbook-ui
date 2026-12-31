@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { cn, SketchBorder, noiseUrl, SK, SK_DISABLED } from "../../lib";
+import { cn, SketchBorder, useSketchIds, SK, SK_DISABLED } from "../../lib";
 
 interface RadioOption {
   value: string;
@@ -160,6 +160,7 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
       lg: { width: 48, height: 48, fontSize: "1.6rem" },
     };
 
+    const { noiseUrl } = useSketchIds();
     const config = sizeConfig[size];
 
     // Default colors with customization support

@@ -1,5 +1,5 @@
-import React, { useId, useState } from "react";
-import { cn, SK, DISP_AVATAR_ID, noiseUrl } from "../../lib";
+import React, { useEffect, useId, useState } from "react";
+import { cn, SK, useSketchIds } from "../../lib";
 
 export interface AvatarProps {
   src?: string;
@@ -47,9 +47,14 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
   ) => {
     const [isHovered, setIsHovered] = useState(false);
     const [imageError, setImageError] = useState(false);
+    const { dispAvatarId, noiseUrl } = useSketchIds();
     const uid = useId();
     const shadingId = `ps${uid}`;
     const clipId = `ac${uid}`;
+
+    useEffect(() => {
+      setImageError(false);
+    }, [src]);
 
     // Size configurations
     const sizeConfig = {
@@ -267,7 +272,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
                       stroke={avatarColors.stroke}
                       strokeWidth="2"
                       opacity="0.6"
-                      filter={`url(#${DISP_AVATAR_ID})`}
+                      filter={`url(#${dispAvatarId})`}
                     />
                     {/* Left eye */}
                     <circle
@@ -293,7 +298,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
                       strokeWidth="2"
                       strokeLinecap="round"
                       opacity="0.7"
-                      filter={`url(#${DISP_AVATAR_ID})`}
+                      filter={`url(#${dispAvatarId})`}
                     />
                   </g>
                 )}
@@ -311,7 +316,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
               strokeLinecap="round"
               strokeLinejoin="round"
               opacity="0.85"
-              filter={`url(#${DISP_AVATAR_ID})`}
+              filter={`url(#${dispAvatarId})`}
               strokeDasharray="1,0.3"
             />
           )}
@@ -327,7 +332,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
               strokeLinejoin="round"
               opacity="0.15"
               transform="translate(1, 1)"
-              filter={`url(#${DISP_AVATAR_ID})`}
+              filter={`url(#${dispAvatarId})`}
               style={{
                 animation: "avatarGlow 0.6s ease-in-out infinite alternate",
               }}
@@ -343,7 +348,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
               ry={radius * 0.15}
               fill={avatarColors.stroke}
               opacity="0.08"
-              filter={`url(#${DISP_AVATAR_ID})`}
+              filter={`url(#${dispAvatarId})`}
             />
           )}
         </svg>

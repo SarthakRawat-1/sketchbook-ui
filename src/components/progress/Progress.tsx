@@ -6,7 +6,7 @@ import {
   useSketchSize,
   SK,
   SK_DISABLED,
-  DISP_PROGRESS_ID,
+  useSketchIds,
 } from "../../lib";
 
 export interface ProgressProps extends Omit<
@@ -113,7 +113,9 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
     ref,
   ) => {
     const uid = useId();
-    const percentage = Math.min(100, Math.max(0, (value / max) * 100));
+    const { dispProgressId } = useSketchIds();
+    const percentage =
+      max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
     const sc = SIZE_CONFIG[size];
 
     /* responsive width, fixed height (avoids infinite-growth loop) */
@@ -307,7 +309,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
                   height={h * 0.7}
                   fill={c.fill}
                   opacity="0.15"
-                  filter={`url(#${DISP_PROGRESS_ID})`}
+                  filter={`url(#${dispProgressId})`}
                 />
                 <rect
                   x={w * 0.013}
@@ -316,7 +318,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
                   height={h * 0.7}
                   fill={c.fill}
                   opacity="0.12"
-                  filter={`url(#${DISP_PROGRESS_ID})`}
+                  filter={`url(#${dispProgressId})`}
                   transform="translate(1, 0.5)"
                 />
                 <rect
@@ -326,7 +328,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
                   height={h * 0.7}
                   fill={c.fill}
                   opacity="0.1"
-                  filter={`url(#${DISP_PROGRESS_ID})`}
+                  filter={`url(#${dispProgressId})`}
                   transform="translate(-0.5, 1)"
                 />
               </g>

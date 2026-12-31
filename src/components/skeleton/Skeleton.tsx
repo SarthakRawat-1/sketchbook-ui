@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import { cn, SketchBorder, noiseUrl } from "../../lib";
+import { cn, SketchBorder, useSketchIds } from "../../lib";
 
 export interface SkeletonProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -185,7 +185,7 @@ const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
             y="0"
             width={vb.w}
             height={vb.h}
-            fill={noiseUrl()}
+            fill={useSketchIds().noiseUrl()}
             opacity={0.15}
           />
 

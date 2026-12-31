@@ -3,7 +3,7 @@ import {
   cn,
   SketchPaper,
   SketchBorder,
-  noiseUrl,
+  useSketchIds,
   SK,
   SK_DISABLED,
 } from "../../lib";
@@ -85,6 +85,7 @@ const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
       onMouseLeave?.(e as unknown as React.MouseEvent<HTMLInputElement>);
     };
 
+    const { noiseUrl } = useSketchIds();
     // Size configurations
     const sizeConfig = {
       sm: {
